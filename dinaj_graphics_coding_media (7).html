@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dinaj Graphics & Coding Media</title>
+  <style>
+    :root{
+      --bg:#0f172a;           /* Slate-900 */
+      --card:#111827;         /* Gray-900 */
+      --text:#e5e7eb;         /* Gray-200 */
+      --muted:#94a3b8;        /* Slate-400 */
+      --primary:#22c55e;      /* Emerald-500 */
+      --accent:#38bdf8;       /* Sky-400 */
+      --radius:16px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji"}
+    a{color:var(--accent);text-decoration:none}
+    img{max-width:100%;display:block;border-radius:var(--radius)}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+    .nav{position:sticky;top:0;backdrop-filter:saturate(140%) blur(6px);background-color:#0f172acc;border-bottom:1px solid #1f2937}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));box-shadow:0 10px 30px #22c55e33}
+    .nav a{font-weight:600}
+    .grid{display:grid;gap:18px}
+    @media(min-width:768px){.grid-3{grid-template-columns:repeat(3,1fr)}.grid-2{grid-template-columns:1.2fr 1fr}}
+    .card{background:linear-gradient(180deg,#0b1220,#0b1220),var(--card);border:1px solid #1f2937;border-radius:var(--radius);padding:22px;box-shadow:0 20px 60px #00000033}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#0b1325;border:1px solid #1f2937;color:var(--muted);font-size:12px}
+    .btn{cursor:pointer;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
+    .btn-primary{background:var(--primary);color:#052e1a}
+    .btn-ghost{background:#0b1325;color:var(--text);border:1px solid #1f2937}
+    .hero{display:grid;gap:22px;align-items:center}
+    .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:0}
+    .muted{color:var(--muted)}
+    footer{border-top:1px solid #1f2937;margin-top:40px}
+
+    /* --- Editor Toolbar --- */
+    .toolbar{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:50}
+    .tool-card{background:#0b1325;border:1px solid #1f2937;border-radius:14px;padding:12px;min-width:260px;box-shadow:0 10px 30px #00000055}
+    .tool-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+    .tool-header h4{margin:0;font-size:14px;color:var(--muted)}
+    .field{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+    .field input[type="text"], .field input[type="url"], .field input[type="file"], .field textarea{background:#0c152a;border:1px solid #1f2937;color:var(--text);padding:10px;border-radius:10px}
+    .row{display:flex;gap:10px;align-items:center}
+    .hide{display:none}
+    .editable:focus{outline:2px dashed var(--accent);outline-offset:6px;border-radius:8px}
+    .chip{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo"></div>
+        <span class="editable" data-key="brand.name">Dinaj Graphics & Coding Media</span>
+      </div>
+      <nav class="row" style="gap:18px">
+        <a href="#features">Feature</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="container hero grid grid-2" style="margin-top:24px">
+    <div>
+      <span class="pill"> <span class="editable" data-key="hero.badge">দ্রুত ও সহজ ওয়েবসাইট</span></span>
+      <h1 class="editable" data-key="hero.title">কোড ছাড়াই নিজের কনটেন্ট বদলান</h1>
+      <p class="muted editable" data-key="hero.subtitle">টেক্সট-এ ক্লিক করে লিখুন, ছবি-র লিংক বদলান, রঙ পাল্টান—সবকিছু ব্রাউজারেই সেভ হবে (localStorage)।</p>
+      <div class="row" style="margin-top:10px">
+        <button class="btn btn-primary" onclick="scrollToId('features')">Start</button>
+        <button class="btn btn-ghost" id="toggleEdit">✏️ Edit Mode</button>
+      </div>
+    </div>
+    <div class="card">
+      <img data-src-key="hero.image" src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?w=1200&q=80&auto=format&fit=crop" alt="Hero"/>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="container" style="margin-top:30px">
+    <h2 style="margin:0 0 8px">✨ <span class="editable" data-key="features.title">ফিচার সমূহ</span></h2>
+    <p class="muted editable" data-key="features.desc">নিচের যেকোনো টেক্সটে ক্লিক করে লিখে নিন। কার্ড ডুপ্লিকেট করেও নতুন আইটেম যোগ করতে পারেন।</p>
+    <div class="grid grid-3" id="featureGrid">
+      <div class="card feature" data-block="feature">
+        <h3 class="editable" data-key="feature.1.title">দ্রুত এডিট</h3>
+        <p class="muted editable" data-key="feature.1.text">টেক্সট সিলেক্ট করে টাইপ করুন, সেভ বাটনে চাপুন—হয়ে গেল।</p>
+      </div>
+      <div class="card feature" data-block="feature">
+        <h3 class="editable" data-key="feature.2.title">ছবি বদলান</h3>
+        <p class="muted editable" data-key="feature.2.text">ছবির URL দিন—তাৎক্ষণিক পরিবর্তন।</p>
+      </div>
+      <div class="card feature" data-block="feature">
+        <h3 class="editable" data-key="feature.3.title">থিম কালার</h3>
+        <p class="muted editable" data-key="feature.3.text">প্রাইমারি/অ্যাকসেন্ট/ব্যাকগ্রাউন্ড রঙ পাল্টে দিন।</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-ghost" id="addFeature">➕ Add New Feature</button>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="container" style="margin-top:30px">
+    <h2 style="margin:0 0 8px">🖼️ <span class="editable" data-key="gallery.title">গ্যালারি</span></h2>
+    <p class="muted editable" data-key="gallery.desc">নিচের ছবির লিংক বদলাতে এডিট মোডে গিয়ে ফর্ম ব্যবহার করুন।</p>
+    <div class="grid grid-3">
+      <img data-src-key="gallery.1" src="https://images.unsplash.com/photo-1522199794611-8e2d9a96f3bf?w=1200&q=80&auto=format&fit=crop" alt="Gallery 1"/>
+      <img data-src-key="gallery.2" src="https://images.unsplash.com/photo-1542838686-1cf6624b9987?w=1200&q=80&auto=format&fit=crop" alt="Gallery 2"/>
+      <img data-src-key="gallery.3" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200&q=80&auto=format&fit=crop" alt="Gallery 3"/>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container" style="margin-top:30px">
+    <h2 style="margin:0 0 8px">📬 <span class="editable" data-key="contact.title">যোগাযোগ করুন</span></h2>
+    <div class="card">
+      <div class="grid grid-2">
+        <div>
+          <p class="muted editable" data-key="contact.desc">এই ফর্মটি ডেমো। সাবমিট করলে কনসোলে ডাটা দেখা যাবে।</p>
+          <form id="contactForm">
+            <div class="field"><label>Name</label><input type="text" name="name" required></div>
+            <div class="field"><label>Email</label><input type="text" name="email" required></div>
+            <div class="field"><label>Your Message</label><textarea name="message" rows="4" required></textarea></div>
+            <button class="btn btn-primary" type="submit">Send Message</button>
+          </form>
+          <p class="chip">Enjoy our best service</p>
+        </div>
+        <div>
+          <img data-src-key="contact.image" src="https://images.unsplash.com/photo-1524169358666-79f22534bc6e?w=1200&q=80&auto=format&fit=crop" alt="Contact"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container" style="padding:22px 24px 50px">
+    <div class="row" style="justify-content:space-between">
+      <span class="muted">© <span id="year"></span> <span class="editable" data-key="footer.brand">DINAJ GRAPHICS & CODING MEDIA</span></span>
+      <span class="muted">Developer Support: <a href="#" class="editable" data-key="footer.help">RJ DINAJ</a></span>
+    </div>
+  </footer>
+
+  <!-- Floating Editor Tools -->
+  <div class="toolbar">
+    <button class="btn btn-primary" id="fabToggle">✏️ Edit</button>
+    <div class="tool-card hide" id="editorPanel">
+      <div class="tool-header">
+        <h4>Live Editor</h4>
+        <div class="row">
+          <button class="btn btn-ghost" id="saveBtn">💾 Save</button>
+          <button class="btn btn-ghost" id="resetBtn">♻️ Reset</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>image URL (Select Target)</label>
+        <input type="url" id="imgUrl" placeholder="https://..." />
+        <button class="btn btn-ghost" id="applyImg">Change image</button>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:1">
+          <label>Primary</label>
+          <input type="color" id="colorPrimary" />
+        </div>
+        <div class="field" style="flex:1">
+          <label>Accent</label>
+          <input type="color" id="colorAccent" />
+        </div>
+        <div class="field" style="flex:1">
+          <label>Background</label>
+          <input type="color" id="colorBg" />
+        </div>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn btn-ghost" id="exportBtn">⬇️ Export JSON</button>
+        <label class="btn btn-ghost" for="importFile" style="cursor:pointer">⬆️ Import JSON</label>
+        <input type="file" id="importFile" accept="application/json" class="hide" />
+      </div>
+      <p class="chip">Tip: To edit any text, click on it and type directly.</p>
+    </div>
+  </div>
+
+  <script>
+    const STORE_KEY = 'editable-website-storage-v1';
+    const root = document.documentElement;
+
+    // Utils
+    const $ = (s, rootEl=document) => rootEl.querySelector(s);
+    const $$ = (s, rootEl=document) => Array.from(rootEl.querySelectorAll(s));
+    const scrollToId = id => document.getElementById(id)?.scrollIntoView({behavior:'smooth'});
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Enable editable toggle
+    const toggleBtn = $('#toggleEdit');
+    const fabToggle = $('#fabToggle');
+    const editorPanel = $('#editorPanel');
+
+    let editMode = false;
+    function setEditMode(on){
+      editMode = !!on;
+      $$('.editable').forEach(el=>{
+        el.contentEditable = editMode;
+        el.classList.toggle('editable-on', editMode);
+      });
+      editorPanel.classList.toggle('hide', !editMode);
+    }
+
+    toggleBtn.addEventListener('click',()=>setEditMode(!editMode));
+    fabToggle.addEventListener('click',()=>setEditMode(!editMode));
+
+    // Select target image when clicked (for URL swap)
+    let targetImg = null;
+    $$('img[data-src-key]').forEach(img=>{
+      img.addEventListener('click',()=>{
+        if(!editMode) return; 
+        targetImg = img; 
+        $('#imgUrl').value = img.getAttribute('src');
+        img.style.outline = '3px solid var(--accent)';
+        setTimeout(()=> img.style.outline = '', 600);
+      });
+    });
+
+    // Apply image url
+    $('#applyImg').addEventListener('click',()=>{
+      const url = $('#imgUrl').value.trim();
+      if(targetImg && url){
+        targetImg.src = url;
+        persist();
+      } else alert('Select an image in edit mode, then provide the URL');
+    });
+
+    // Add new feature card
+    $('#addFeature').addEventListener('click',()=>{
+      const grid = $('#featureGrid');
+      const count = grid.querySelectorAll('.feature').length + 1;
+      const card = document.createElement('div');
+      card.className = 'card feature';
+      card.setAttribute('data-block','feature');
+      card.innerHTML = `
+        <h3 class="editable" data-key="feature.${count}.title">নতুন ফিচার</h3>
+        <p class="muted editable" data-key="feature.${count}.text">বর্ণনা লিখুন…</p>
+      `;
+      grid.appendChild(card);
+      if(editMode){ card.querySelectorAll('.editable').forEach(el=>el.contentEditable = true); }
+    });
+
+    // Persist & Load
+    function snapshot(){
+      const data = {text:{}, images:{}, theme:{}};
+      $$('.editable').forEach(el=>{
+        data.text[el.dataset.key] = el.innerHTML; // keep simple formatting
+      });
+      $$('img[data-src-key]').forEach(img=>{
+        data.images[img.dataset.srcKey] = img.getAttribute('src');
+      });
+      const styles = getComputedStyle(root);
+      ['--bg','--card','--text','--muted','--primary','--accent','--radius','--maxw'].forEach(v=>{
+        data.theme[v] = styles.getPropertyValue(v).trim();
+      });
+      return data;
+    }
+
+    function apply(data){
+      if(data.text){
+        for(const k in data.text){
+          const el = document.querySelector(`[data-key="${CSS.escape(k)}"]`);
+          if(el) el.innerHTML = data.text[k];
+        }
+      }
+      if(data.images){
+        for(const k in data.images){
+          const el = document.querySelector(`[data-src-key="${CSS.escape(k)}"]`);
+          if(el) el.setAttribute('src', data.images[k]);
+        }
+      }
+      if(data.theme){
+        for(const v in data.theme){ root.style.setProperty(v, data.theme[v]); }
+      }
+    }
+
+    function persist(){
+      const data = snapshot();
+      localStorage.setItem(STORE_KEY, JSON.stringify(data));
+    }
+
+    function load(){
+      const raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return;
+      try{ apply(JSON.parse(raw)); }catch(e){ console.warn('Load failed', e); }
+    }
+
+    // Save/Reset buttons
+    $('#saveBtn').addEventListener('click',()=>{ persist(); alert('Savedd!'); });
+    $('#resetBtn').addEventListener('click',()=>{
+      if(confirm('Delete all changes?')){
+        localStorage.removeItem(STORE_KEY);
+        location.reload();
+      }
+    });
+
+    // Export/Import JSON
+    $('#exportBtn').addEventListener('click',()=>{
+      const blob = new Blob([JSON.stringify(snapshot(), null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'site-content.json'; a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $('#importFile').addEventListener('change', async (e)=>{
+      const file = e.target.files?.[0];
+      if(!file) return;
+      try{
+        const text = await file.text();
+        const data = JSON.parse(text);
+        apply(data); persist(); alert('Import completed!');
+      }catch(err){ alert('Import failed: Provide valid JSON'); }
+    });
+
+    // Theme pickers init & change
+    function hexFromVar(v){
+      const c = getComputedStyle(root).getPropertyValue(v).trim();
+      const ctx = document.createElement('canvas').getContext('2d');
+      ctx.fillStyle = c; return ctx.fillStyle; // normalized hex/rgb
+    }
+    function initPickers(){
+      $('#colorPrimary').value = hexFromVar('--primary');
+      $('#colorAccent').value  = hexFromVar('--accent');
+      $('#colorBg').value      = hexFromVar('--bg');
+    }
+    ['colorPrimary','colorAccent','colorBg'].forEach(id=>{
+      $('#'+id).addEventListener('input',(e)=>{
+        const map = {colorPrimary:'--primary', colorAccent:'--accent', colorBg:'--bg'};
+        root.style.setProperty(map[id], e.target.value);
+      });
+      $('#'+id).addEventListener('change', persist);
+    });
+
+    // Contact form demo
+    $('#contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const formData = Object.fromEntries(new FormData(e.target).entries());
+      console.log('Contact form submitted:', formData);
+      alert('Thank you! check the data in the console (F12).');
+      e.target.reset();
+    });
+
+    // Initial load
+    load();
+    initPickers();
+  </script>
+</body>
+</html>
